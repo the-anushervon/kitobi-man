@@ -1,0 +1,27 @@
+@font-face { font-family: Lora; src: url(lora.ttf); font-weight: 600; font-display: swap; }
+@font-face { font-family: Golos; src: url(golos.ttf); font-weight: 400; font-display: swap; }
+@font-face { font-family: Golos; src: url(golos-semi.ttf); font-weight: 600; font-display: swap; }
+:root { --bg: #ebe1d0; --ink: #1f1814; --mut: #64574a; --line: #cfc1a9; --acc: #a01b3e; color-scheme: light; }
+@media (prefers-color-scheme: dark) { :root { --bg: #14110e; --ink: #f0e7da; --mut: #a99c8b; --line: #383028; --acc: #f0819b; color-scheme: dark; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.65 Golos, system-ui, sans-serif; }
+a { color: var(--acc); text-underline-offset: 3px; }
+a:focus-visible { outline: 2px solid var(--acc); outline-offset: 3px; }
+.wrap { max-width: 720px; margin: 0 auto; padding: 0 20px; }
+h1, h2 { font-family: Lora, Georgia, serif; font-weight: 600; line-height: 1.2; text-wrap: balance; }
+h1 { font-size: clamp(34px, 8vw, 52px); margin: 0; }
+h2 { font-size: 30px; margin: 72px 0 8px; padding-top: 28px; border-top: 1px solid var(--line); }
+h3 { font-size: 17px; margin: 30px 0 4px; }
+p { margin: 0 0 12px; }
+ul { margin: 0 0 12px; padding-left: 20px; }
+li { margin-bottom: 6px; }
+.mut { color: var(--mut); }
+.top { padding: 26px 0; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.top a { color: var(--ink); font-weight: 600; text-decoration: none; }
+.langs { display: flex; gap: 18px; margin: 18px 0 0; }
+.band { background: #a01b3e; color: #fbf3e4; padding: 0 0 64px; overflow: hidden; }
+.band .top a, .band a { color: #fbf3e4; }
+.band p { font-size: 19px; max-width: 34em; margin: 18px 0 0; color: rgba(251, 243, 228, 0.86); }
+.shots { display: flex; gap: 14px; margin: -34px 0 0; }
+.shots img { width: 33%; min-width: 0; flex: 1; height: auto; border-radius: 14px; display: block; box-shadow: 0 14px 30px -12px rgba(20, 14, 10, 0.5); }
+footer { margin: 80px 0 48px; padding-top: 20px; border-top: 1px solid var(--line); display: flex; gap: 8px 22px; flex-wrap: wrap; font-size: 15px; }
