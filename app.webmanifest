@@ -1,0 +1,17 @@
+{
+  "id": "/kitobi-man/app/",
+  "name": "Китоби Ман",
+  "short_name": "Китоби Ман",
+  "description": "Шеър ва насри тоҷикӣ, классикаи русӣ ва англисӣ",
+  "lang": "tg",
+  "start_url": "/kitobi-man/app/",
+  "scope": "/kitobi-man/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#EBE1D0",
+  "theme_color": "#EBE1D0",
+  "icons": [
+    { "src": "/kitobi-man/img/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/kitobi-man/img/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

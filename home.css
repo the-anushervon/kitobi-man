@@ -1,0 +1,89 @@
+/* The install page. It looks and speaks like the app: Golos for the app's words, Lora for the books', flat colour from the covers. */
+@font-face { font-family: LoraText; src: url(lora-text.ttf); font-weight: 400; font-display: swap; }
+:root { --tint: #2a3459; --ivory: #fcf4e6; --ivory2: rgba(252, 244, 230, 0.8); --ivory3: rgba(252, 244, 230, 0.3); --gut: clamp(24px, 5vw, 64px); }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { overflow-x: clip; -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { font-family: Golos, system-ui, sans-serif; font-weight: 600; letter-spacing: -0.03em; border: 0; padding: 0; margin: 0; text-wrap: balance; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+.in { max-width: 1120px; margin: 0 auto; padding: 0 var(--gut); }
+
+/* ---------- the top: it takes the colour of the book in the middle ---------- */
+.hero { background: var(--tint); color: var(--ivory); transition: background-color 0.7s ease; padding-bottom: 44px; overflow: hidden; }
+.head { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 18px; }
+.head b { font-weight: 600; font-size: 16px; }
+.langs { display: flex; margin: 0 -10px 0 0; gap: 0; }
+.langs button { font-size: 14px; min-height: 44px; padding: 0 10px; color: var(--ivory2); }
+.langs [aria-pressed='true'] { color: var(--ivory); font-weight: 600; }
+.say { display: grid; gap: 28px; padding-top: clamp(28px, 6vw, 72px); }
+h1 { font-size: clamp(35px, 9.4vw, 68px); line-height: 1.08; max-width: 12em; }
+.sub { font-size: clamp(17px, 2vw, 20px); line-height: 1.5; color: var(--ivory2); margin: 14px 0 0; }
+.get { display: grid; gap: 10px; max-width: 420px; }
+.btn { display: flex; align-items: center; justify-content: space-between; min-height: 56px; padding: 0 20px; border-radius: 12px; font-size: 16px; font-weight: 600; text-decoration: none; background: rgba(252, 244, 230, 0.14); color: var(--ivory); transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.3, 1); }
+.btn small { font-size: 14px; font-weight: 400; opacity: 0.75; }
+.btn:active { transform: scale(0.97); }
+.btn.main { background: var(--ivory); color: #1f1814; }
+.hero a:focus-visible, .hero button:focus-visible, .band a:focus-visible { outline: 2px solid var(--ivory); outline-offset: 3px; border-radius: 12px; }
+.qr { display: none; }
+
+/* the shelf: pull it, or press a cover */
+.shelf { list-style: none; margin: 32px 0 0; padding: 14px calc(50vw - 74px) 26px; display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.shelf::-webkit-scrollbar { display: none; }
+.shelf li { flex: none; margin: 0; scroll-snap-align: center; }
+.shelf button { display: block; }
+.shelf img { display: block; width: 148px; height: 222px; border-radius: 4px; box-shadow: 0 16px 26px -12px rgba(12, 8, 6, 0.6); transform: scale(0.86); transform-origin: 50% 100%; transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.3, 1); }
+.shelf [aria-current] img { transform: none; }
+.lines { min-height: 118px; text-align: center; margin: 0 auto; transition: opacity 0.22s ease; }
+.lines.off { opacity: 0; }
+.lines p { font-family: LoraText, Georgia, serif; font-size: clamp(17px, 4.7vw, 27px); line-height: 1.6; margin: 0; white-space: pre-line; text-wrap: balance; }
+.lines footer { all: unset; display: block; font-size: 14px; color: var(--ivory2); margin-top: 10px; }
+
+/* ---------- three bands, a phone rising out of each ---------- */
+.band { color: var(--ivory); overflow: hidden; }
+.band .in { display: grid; gap: 32px; padding-top: 52px; justify-items: center; }
+.band h2 { font-size: clamp(28px, 7.4vw, 46px); line-height: 1.12; }
+.band p { font-size: 17px; line-height: 1.55; color: var(--ivory2); margin: 12px 0 0; max-width: 30em; }
+.band .tx { width: 100%; }
+.band img { display: block; width: min(300px, 78vw); height: auto; aspect-ratio: 390 / 800; margin-bottom: -150px; border-radius: 30px; border: 7px solid #17120e; background: #17120e; }
+
+/* here the foot of the screen matters: the translation */
+.band img.foot { aspect-ratio: 390 / 602; object-fit: cover; object-position: 50% 100%; margin-bottom: -7px; border-radius: 30px 30px 0 0; }
+
+/* ---------- how to install ---------- */
+.how { padding-top: 72px; padding-bottom: 40px; }
+.how > h2 { font-size: clamp(32px, 8vw, 50px); line-height: 1.1; }
+.two { display: flex; flex-direction: column; }
+.way { margin-top: 44px; scroll-margin-top: 24px; }
+html[data-os='ios'] .way.ios { order: -1; }
+.way h3 { font-size: 22px; line-height: 1.3; letter-spacing: -0.02em; }
+.way ol { list-style: none; counter-reset: n; margin: 14px 0 0; padding: 0; }
+.way li { counter-increment: n; display: grid; grid-template-columns: 34px 1fr; margin: 0; padding: 15px 0; border-top: 1px solid var(--line); line-height: 1.5; }
+.way li::before { content: counter(n); color: var(--mut); font-variant-numeric: tabular-nums; }
+.way li svg { width: 21px; height: 21px; vertical-align: -4px; margin: 0 1px; }
+.way b { font-weight: 600; }
+.way .note { font-size: 15px; line-height: 1.55; color: var(--mut); margin: 14px 0 0; }
+.way .btn { background: var(--acc); color: #fcf4e6; margin-top: 18px; max-width: 420px; }
+@media (prefers-color-scheme: dark) { .way .btn { color: #2b0913; } }
+.how + footer { margin-top: 40px; margin-bottom: 0; padding-bottom: calc(40px + env(safe-area-inset-bottom)); }
+footer.in { display: flex; }
+footer a { color: var(--ink); text-decoration-color: var(--line); min-height: 32px; }
+
+@media (min-width: 860px) {
+  .say { grid-template-columns: 1fr auto; align-items: end; }
+  .qr { display: flex; align-items: center; gap: 16px; font-size: 15px; line-height: 1.45; color: var(--ivory2); max-width: 300px; margin: 0; }
+  .qr img { width: 124px; height: 124px; border-radius: 12px; flex: none; }
+  .get { grid-template-columns: auto auto; max-width: none; justify-content: start; margin-top: 30px; }
+  .btn { gap: 28px; }
+  .shelf { padding-inline: calc(50vw - 92px); gap: 26px; margin-top: 44px; }
+  .shelf img { width: 184px; height: 276px; }
+  .band .in { grid-template-columns: 1fr 1fr; align-items: center; padding-top: 72px; }
+  .band:nth-of-type(even) .tx { order: 2; }
+  .band img { width: 320px; margin-bottom: -170px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .band img { animation: up linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
+    @keyframes up { from { transform: translateY(110px); } }
+  }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .hero, .shelf img, .lines, .btn { transition: none; } }

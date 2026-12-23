@@ -1,47 +1,91 @@
 <!doctype html>
-<html lang="en">
+<html lang="tg">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Китоби Ман</title>
-<meta name="description" content="A reading app with Tajik poetry and prose and world classics.">
-<link rel="icon" href="img/icon.png">
+<meta name="description" content="Барномаи хониш: шеър ва насри тоҷикӣ, классикаи русӣ ва англисӣ. Барои Android ва iPhone.">
+<meta property="og:title" content="Китоби Ман">
+<meta property="og:description" content="Шеър ва насри тоҷикӣ, классикаи русӣ ва англисӣ дар телефони шумо.">
+<meta property="og:image" content="https://the-anushervon.github.io/kitobi-man/img/icon-512.png">
+<meta name="theme-color" content="#2a3459">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Китоби Ман">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="app.webmanifest">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="icon" href="img/icon-192.png">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="home.css">
+<script>
+/* opened from the home screen: straight to the books */
+if (navigator.standalone || matchMedia('(display-mode: standalone)').matches) location.replace('app/');
+document.documentElement.dataset.os = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1) ? 'ios' : /Android/.test(navigator.userAgent) ? 'android' : 'other';
+</script>
 </head>
 <body>
-<div class="band">
-  <div class="wrap">
-    <nav class="top"><a href="./">Китоби Ман</a></nav>
-    <h1>Китоби Ман</h1>
-    <p>A reading app for your phone: Tajik poetry and prose, Russian and English classics, and a translation for any word you tap.</p>
+<header class="hero" id="hero">
+  <div class="in">
+    <div class="head">
+      <b>Китоби Ман</b>
+      <div class="langs" role="group" aria-label="Забон / Язык / Language">
+        <button type="button" data-l="tg" lang="tg" aria-pressed="true">Тоҷикӣ</button>
+        <button type="button" data-l="ru" lang="ru" aria-pressed="false">Русский</button>
+        <button type="button" data-l="en" lang="en" aria-pressed="false">English</button>
+      </div>
+    </div>
+    <div class="say">
+      <div>
+        <h1 data-t="h1">Саъдӣ, Мавлоно ва Айнӣ дар телефони шумо</h1>
+        <p class="sub" data-t="sub">75 китоб бо забонҳои тоҷикӣ, русӣ ва англисӣ. 40-тоаш ройгон.</p>
+        <div class="get" id="get" style="margin-top:28px">
+          <a class="btn main" id="droid" href="https://github.com/the-anushervon/kitobi-man/releases/latest/download/kitobi-man.apk"><span data-t="droid">Боргирӣ барои Android</span><small>APK</small></a>
+          <a class="btn" id="ios" href="#iphone"><span data-t="ios">Насб дар iPhone</span></a>
+        </div>
+      </div>
+      <p class="qr"><img src="img/qr.svg" alt="" width="124" height="124"><span data-t="qr">Камераи телефонро ба ин рамз нигаронед.</span></p>
+    </div>
   </div>
-</div>
-<main class="wrap">
-  <div class="shots">
-    <img src="img/home.png" width="780" height="1688" alt="The home screen of Китоби Ман, opened on the last lines read">
-    <img src="img/catalog.png" width="780" height="1688" alt="The catalog of books">
-    <img src="img/book.png" width="780" height="1688" alt="A book's page with its description and contents">
-  </div>
+  <ul class="shelf" id="shelf" data-a="shelf" aria-label="Китобҳо"></ul>
+  <blockquote class="lines in" id="lines"><p></p><footer></footer></blockquote>
+</header>
 
-  <h2 id="en" lang="en">What it does</h2>
-  <ul>
-    <li>79 books to browse in Tajik, Russian and English, many of them free.</li>
-    <li>Hold a word to translate it, highlight it or turn it into a quote card.</li>
-    <li>Books open without internet once they have been opened for the first time.</li>
-    <li>Signing in with Google is optional. It keeps your place, lists, quotes and settings on all your devices. The app uses only your name, email and picture from Google.</li>
-  </ul>
+<main>
+  <section class="band" style="background:#2f4a36"><div class="in">
+    <div class="tx"><h2 data-t="b1">Аз ҳамон сатре, ки мондед</h2><p data-t="p1">Барнома дар ҷойе кушода мешавад, ки хонданро бас карда будед. Китоби як бор кушодашуда бе интернет ҳам хонда мешавад.</p></div>
+    <img data-s="home" src="img/app/home-tg.webp" width="780" height="1600" loading="lazy" alt="">
+  </div></section>
+  <section class="band" style="background:#6b1726"><div class="in">
+    <div class="tx"><h2 data-t="b2">Калимаро пахш карда нигоҳ доред</h2><p data-t="p2">Тарҷумааш дар ҳамон саҳифа мебарояд: тоҷикӣ, русӣ ё англисӣ.</p></div>
+    <img class="foot" data-s="word" src="img/app/word-tg.webp" width="780" height="1600" loading="lazy" alt="">
+  </div></section>
+  <section class="band" style="background:#1f2c58"><div class="in">
+    <div class="tx"><h2 data-t="b3">Сатри дӯстдоштаро нигоҳ доред</h2><p data-t="p3">Барои ҳар иқтибос яке аз дувоздаҳ заминаро интихоб кунед: моҳ, туман, рӯзнома ва ғайра.</p></div>
+    <img data-s="quote" src="img/app/quote-tg.webp" width="780" height="1600" loading="lazy" alt="">
+  </div></section>
 
-  <h2 id="ru" lang="ru">О приложении</h2>
-  <p lang="ru">Китоби Ман («Моя книга»): приложение для чтения с таджикской поэзией и прозой, русской и английской классикой. Удерживайте слово, чтобы увидеть перевод. Вход через Google не обязателен: он сохраняет место чтения, списки, цитаты и настройки на всех ваших устройствах.</p>
-
-  <h2 id="tg" lang="tg">Дар бораи барнома</h2>
-  <p lang="tg">Китоби Ман: барномаи хониш бо шеъру насри тоҷикӣ ва классикаи русиву англисӣ. Калимаро нигоҳ доред, то тарҷумаашро бинед. Воридшавӣ бо Google ҳатмӣ нест: он ҷойи хониш, рӯйхатҳо, иқтибосҳо ва танзимотро дар ҳамаи дастгоҳҳоятон нигоҳ медорад.</p>
-
-  <footer>
-    <a href="privacy.html">Privacy policy</a>
-    <a href="terms.html">Terms</a>
-    <a href="mailto:bobokhonanushervon5555@gmail.com">Contact</a>
+  <section class="how in">
+    <h2 data-t="how">Чӣ тавр насб кардан</h2>
+    <div class="two">
+      <div class="way" id="android">
+        <h3>Android</h3>
+        <ol><li><span data-t="a1"></span></li><li><span data-t="a2"></span></li><li><span data-t="a3"></span></li></ol>
+        <p class="note" data-t="an"></p>
+      </div>
+      <div class="way ios" id="iphone">
+        <h3>iPhone</h3>
+        <ol><li><span data-t="i1"></span></li><li><span data-t="i2"></span></li><li><span data-t="i3"></span></li></ol>
+        <p class="note" data-t="in"></p>
+      </div>
+    </div>
+  </section>
+  <footer class="in">
+    <a href="app/" data-t="open">Дар браузер хондан</a>
+    <a href="privacy.html" data-t="priv">Махфият</a>
+    <a href="terms.html" data-t="terms">Шартҳо</a>
+    <a href="mailto:bobokhonanushervon5555@gmail.com" data-t="mail">Тамос</a>
   </footer>
 </main>
+<script src="home.js"></script>
 </body>
 </html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, shrink-to-fit=no" />
+    <title>Китоби Ман</title>
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Китоби Ман" />
+    <meta name="theme-color" content="#EBE1D0" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#14110E" media="(prefers-color-scheme: dark)" />
+    <style id="expo-reset">
+      html, body { height: 100%; }
+      /* from the home screen the page also lies under the clock */
+      @media (display-mode: standalone) { html, body { height: 100vh; } }
+      body { overflow: hidden; }
+      #root { display: flex; height: 100%; flex: 1; }
+      html { background: #ebe1d0; overscroll-behavior: none; -webkit-text-size-adjust: 100%; }
+      /* a held finger selects a word in the app's own way, never in the browser's */
+      body { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; -webkit-font-smoothing: antialiased; }
+      :focus:not(:focus-visible) { outline: none; }
+      @media (prefers-color-scheme: dark) { html { background: #14110e; color-scheme: dark; } }
+    </style>
+  <link rel="icon" href="/kitobi-man/app/favicon.ico"/><script>try{var k='kitobiman:to',to=sessionStorage.getItem(k);if(to){sessionStorage.removeItem(k);history.replaceState(null,'','/kitobi-man/app'+to)}}catch(e){}</script><link rel="manifest" href="/kitobi-man/app.webmanifest"><link rel="apple-touch-icon" href="/kitobi-man/img/icon-180.png"></head>
+  <body>
+    <noscript>Китоби Ман ба JavaScript ниёз дорад.</noscript>
+    <div id="root"></div>
+  <script src="/kitobi-man/app/_expo/static/js/web/__expo-metro-runtime-d9e4d155411363708763b31826ed9e0f.js" defer></script><script src="/kitobi-man/app/_expo/static/js/web/__common-a9c1bf48c151d6c2c5ff0c2638f080cd.js" defer></script><script src="/kitobi-man/app/_expo/static/js/web/entry-5496e11939510801f6176bd4aa58a6c7.js" defer></script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/kitobi-man/app/sw.js',{scope:'/kitobi-man/app/'}).catch(()=>{}));</script></body>
+</html>

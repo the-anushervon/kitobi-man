@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="tg">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Китоби Ман</title>
+<script>
+/* an address inside the app (a book, a page of it): open the app, which then goes there by itself */
+var a = '/kitobi-man/app/', p = location.pathname;
+if (p.indexOf(a) === 0 && p.length > a.length && !/\.\w+$/.test(p)) { sessionStorage.setItem('kitobiman:to', p.slice(a.length - 1) + location.search + location.hash); location.replace(a); }
+</script>
+<link rel="stylesheet" href="/kitobi-man/style.css">
+<main class="wrap">
+  <h1 style="margin-top:20vh">Ин саҳифа ёфт нашуд</h1>
+  <p style="margin-top:16px"><a href="/kitobi-man/">Китоби Ман</a></p>
+</main>
+</html>
