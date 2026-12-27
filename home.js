@@ -3,7 +3,7 @@ const SHARE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 /* iPhones and most Android phones have no Tajik menus, so the Tajik steps name the buttons in Russian */
 const W = {
   tg: {
-    h1: 'Саъдӣ, Мавлоно ва Айнӣ дар телефони шумо', sub: '95 китоб бо забонҳои тоҷикӣ, русӣ ва англисӣ. 50-тоаш ройгон.',
+    h1: 'Саъдӣ, Мавлоно ва Айнӣ дар телефони шумо', sub: '115 китоб бо забонҳои тоҷикӣ, русӣ ва англисӣ. 60-тоаш ройгон.',
     droid: 'Боргирӣ барои Android', ios: 'Насб дар iPhone', qr: 'Камераи телефонро ба ин рамз нигаронед.', shelf: 'Китобҳо',
     b1: 'Аз ҳамон сатре, ки мондед', p1: 'Барнома дар ҷойе кушода мешавад, ки хонданро бас карда будед. Китоби як бор кушодашуда бе интернет ҳам хонда мешавад.',
     b2: 'Калимаро пахш карда нигоҳ доред', p2: 'Тарҷумааш дар ҳамон саҳифа мебарояд: тоҷикӣ, русӣ ё англисӣ.',
@@ -17,7 +17,7 @@ const W = {
     home: 'Саҳифаи асосии барнома бо сатрҳои охирини хондашуда', word: 'Калимаи интихобшуда бо тарҷумааш', quote: 'Иқтибос дар заминаи шаби моҳтобӣ',
   },
   ru: {
-    h1: 'Саади, Руми и Айни в вашем телефоне', sub: '95 книг на таджикском, русском и английском. 50 из них бесплатные.',
+    h1: 'Саади, Руми и Айни в вашем телефоне', sub: '115 книг на таджикском, русском и английском. 60 из них бесплатные.',
     droid: 'Скачать для Android', ios: 'Установить на iPhone', qr: 'Наведите на этот код камеру телефона.', shelf: 'Книги',
     b1: 'С той же строки', p1: 'Приложение открывается там, где вы остановились. Книгу, которую вы уже открывали, можно читать и без интернета.',
     b2: 'Удержите палец на слове', p2: 'Перевод появится на той же странице: на таджикском, русском или английском.',
@@ -31,7 +31,7 @@ const W = {
     home: 'Главный экран с последними прочитанными строками', word: 'Выбранное слово и его перевод', quote: 'Цитата на фоне лунной ночи',
   },
   en: {
-    h1: 'Saadi, Rumi and Ayni on your phone', sub: '95 books in Tajik, Russian and English. 50 of them are free.',
+    h1: 'Saadi, Rumi and Ayni on your phone', sub: '115 books in Tajik, Russian and English. 60 of them are free.',
     droid: 'Download for Android', ios: 'Install on iPhone', qr: 'Point your phone’s camera at this code.', shelf: 'Books',
     b1: 'Back to the very same line', p1: 'The app opens where you stopped reading. A book you have opened once can be read without internet too.',
     b2: 'Hold a word', p2: 'Its translation comes up on the same page, in Tajik, Russian or English.',
